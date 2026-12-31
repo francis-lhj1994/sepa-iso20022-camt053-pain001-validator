@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISO 20022 SEPA XML (pain.001, pain.008, CBI), CAMT.053, MT940, Norma 43 &amp; CFONB Referenz — SepaRadar</title>
+  <meta name="description" content="Open-source ISO 20022 SEPA XML (pain.001, pain.008, CBI), CAMT.053, SWIFT MT940, Norma 43 &amp; CFONB 120 Referenz sowie interaktiver IBAN Mod-97, Gläubiger-ID (AT-02) &amp; RF-Referenz Prüfer." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://francis-lhj1994.github.io/sepa-iso20022-camt053-pain001-validator/" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #060b16; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 40px 20px 64px; }
+    .pill { display: inline-block; background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
+    h1 { font-size: 33px; line-height: 1.2; margin: 14px 0 12px; }
+    h2 { font-size: 22px; margin: 34px 0 12px; color: #fbbf24; }
+    p, li { color: #cbd5e1; }
+    a { color: #38bdf8; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 5px; color: #e2e8f0; font-size: 13px; }
+    .cta-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 9px; font-size: 14px; cursor: pointer; }
+    .btn-primary { background: #059669; color: #fff; border: 1px solid #10b981; }
+    .btn-sec { background: #1e293b; color: #f1f5f9; border: 1px solid #334155; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; background: #0f172a; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #1e293b; }
+    th { background: #030712; color: #fbbf24; text-transform: uppercase; font-size: 11.5px; }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; }
+    .card strong { display: block; margin-bottom: 5px; color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="pill">MIT Open-Source Treasury Engine • ISO 20022 SEPA 2026–2027 • 100% Client-Side</span>
+    <h1>ISO 20022 SEPA XML (<code>pain.001</code>, <code>pain.008</code>, <code>CBI</code>), <code>CAMT.053</code>, <code>MT940</code>, <code>Norma 43</code> &amp; <code>CFONB 120</code> Referenz</h1>
+    <p>
+      Technische Dokumentation und Open-Source-Parser zur 100 % lokalen Konvertierung europäischer Zahlungsverkehrs- und Kontoauszugsdateien
+      nach Excel, DATEV und A4-Freigabe-PDF — ohne Cloud-Upload vertraulicher Bankdaten.
+    </p>
+
+    <div class="cta-bar">
+      <a class="btn btn-primary" href="https://launchfastinco.com/separadar/">Live Offline SEPA / CAMT.053 Vorschau &amp; Excel-Konverter öffnen →</a>
+      <a class="btn btn-sec" href="https://github.com/francis-lhj1994/sepa-iso20022-camt053-pain001-validator">Quellcode auf GitHub</a>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Format / Standard</th><th>Typische Dateien</th><th>Automatische Prüfungen &amp; Export</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>pain.001.001.03–09</code></td><td>SEPA-Sammelüberweisung, Cuaderno 34, Virement</td><td>CtrlSum, NbOfTxs, IBAN Mod-97, Duplikate &amp; strukturierte Adressen 2027</td></tr>
+          <tr><td><code>CBI SEPA Bonifici</code></td><td><code>&lt;CBIBdyPaymentRequest&gt;</code> (Italien)</td><td>Native Entpackung des italienischen CBI-Umschlags + PDF-Distinta</td></tr>
+          <tr><td><code>pain.008.001.02–08</code></td><td>SEPA-Lastschrift (CORE / B2B), SDD, Norma 19</td><td>Gläubiger-ID (AT-02 Mod-97 ohne ZZZ), Mandatsreferenz &amp; Sequenztyp</td></tr>
+          <tr><td><code>camt.053 / 052 / 054</code></td><td>Elektronischer XML-Kontoauszug</td><td>Sammelbuchungs-Aufschlüsselung (<code>&lt;TxDtls&gt;</code>) + 0,00 Saldocheck → Excel/DATEV</td></tr>
+          <tr><td><code>SWIFT MT940 (.sta)</code></td><td>Kontoauszug mit <code>:86:</code> Subfeldern</td><td>Extrahiert <code>?20..33</code>, <code>EREF+</code>, <code>MREF+</code>, <code>SVWZ+</code>, IBAN &amp; BIC</td></tr>
+          <tr><td><code>AEB Norma 43 (.n43)</code></td><td>Spanischer Kontoauszug (Sätze 11, 22, 23, 33)</td><td>Exakter Saldocheck + UTF-8 Excel/CSV-Export</td></tr>
+          <tr><td><code>CFONB 120 (.cfonb)</code></td><td>Französischer Kontoauszug (01, 04, 05, 07)</td><td>Dekodierung signierter Centimes + Saldoprüfung</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Länderspezifische Offline-Werkzeuge &amp; Leitfäden</h2>
+    <div class="links-grid">
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/separadar/camt-053-xml-in-excel-konvertieren">🇩🇪 CAMT.053 XML in Excel &amp; DATEV konvertieren →</a></strong>
+        <span>Ablösung von MT940: Verschachtelte XML-Kontoauszüge lokal in flache Buchhaltungstabellen umwandeln.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/separadar/sepa-pain-001-pain-008-xml-pruefen">🇩🇪 SEPA pain.001 &amp; pain.008 XML Prüfer →</a></strong>
+        <span>Vorab-Kontrolle auf IBAN Mod-97, CtrlSum, Gläubiger-ID und strukturierte Adressen 2027.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/separadar/visualizzatore-sepa-xml-distinta-bonifici-cbi">🇮🇹 Visualizzatore SEPA XML &amp; Distinta Bonifici CBI →</a></strong>
+        <span>Apri flussi CBI italiani, SDD pain.008 ed estratti conto CAMT.053 in PDF A4 ed Excel.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/separadar/visor-sepa-xml-cuaderno-34-norma-19-norma-43">🇪🇸 Visor SEPA XML, Cuaderno 34, Norma 19 y Norma 43 →</a></strong>
+        <span>Valida remesas bancarias y convierte ficheros AEB Norma 43 a Excel 100% en local.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/separadar/lecteur-fichier-sepa-xml-camt-053-cfonb">🇫🇷 Lecteur Fichier SEPA XML, CAMT.053 &amp; CFONB 120 →</a></strong>
+        <span>Contrôlez vos virements SEPA et convertissez vos relevés bancaires CFONB 120 vers Excel.</span>
+      </div>
+      <div class="card">
+        <strong><a href="https://launchfastinco.com/separadar/">🏦 SepaRadar Treasury Studio Hub →</a></strong>
+        <span>Sofortige Browser-Vorschau + IBAN / Gläubiger-ID / RF-Referenz Validator.</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

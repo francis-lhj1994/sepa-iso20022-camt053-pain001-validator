@@ -1,0 +1,29 @@
+{
+  "name": "sepa-iso20022-camt053-pain001-validator",
+  "version": "1.0.0",
+  "description": "Zero-dependency ISO 20022 SEPA XML (pain.001, pain.008, Italian CBI), CAMT.053, SWIFT MT940, Spanish Norma 43 & French CFONB 120 parser plus IBAN Mod-97, AT-02 Creditor ID & ISO 11649 RF validator.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "sepa",
+    "iso-20022",
+    "pain001",
+    "pain008",
+    "camt053",
+    "mt940",
+    "norma-43",
+    "cfonb-120",
+    "cbi-xml",
+    "iban-validator",
+    "datev"
+  ],
+  "author": "LaunchFast Technologies (https://launchfastinco.com/separadar/)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/francis-lhj1994/sepa-iso20022-camt053-pain001-validator.git"
+  },
+  "homepage": "https://launchfastinco.com/separadar/"
+}
